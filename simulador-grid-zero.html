@@ -394,6 +394,12 @@ function tick(){
   chart.data.datasets[1].data = geraHist;
   chart.data.datasets[2].data = pccHist;
   chart.data.datasets[3].data = setHist;
+  // Escala vertical: topo = maior valor entre carga, geração e LPI;
+  // base = maior exportação possível no cenário atual (PCC negativo), ou 0.
+  const topo = Math.max(carga, geracaoDisp, setpoint, 1);
+  const exportMax = Math.min(setpoint, Math.max(0, geracaoDisp - carga));
+  chart.options.scales.y.max = topo;
+  chart.options.scales.y.min = exportMax > 0 ? -exportMax : 0;
   chart.update('none');
 
   document.getElementById('carga-val').textContent = carga + ' kW';
