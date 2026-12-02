@@ -297,9 +297,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>2. Como ler o diagrama</h3>
       <p>O diagrama mostra cinco pontos — <strong>Rede</strong>, <strong>Medição</strong>, <strong>Carga</strong>, <strong>Usina</strong> e <strong>PCC</strong> (o ponto de conexão) — e os valores dentro de cada quadro mudam junto com os controles. Na medição, potência <strong>importada da rede é positiva (+)</strong> e potência <strong>exportada para a rede é negativa (−)</strong>.</p>
       <ul>
-        <li><span class="cor-tag" style="background:#1baf7a"></span><strong>Verde</strong> — energia sendo gerada pela usina, seja abastecendo a carga ou saindo para a rede (exportação).</li>
-        <li><span class="cor-tag" style="background:#eda100"></span><strong>Amarelo</strong> — energia vindo da rede para completar o que a usina não consegue suprir sozinha (importação).</li>
-        <li><span class="cor-tag" style="background:#e34948"></span><strong>Vermelho</strong> — indicador no quadro "Medição" quando há importação da rede.</li>
+        <li><span class="cor-tag" style="background:#1baf7a"></span><strong>Verde</strong> — energia sendo importada da rede (valor positivo na Medição) e energia da usina abastecendo a carga.</li>
+        <li><span class="cor-tag" style="background:#e34948"></span><strong>Vermelho</strong> — energia sendo exportada para a rede (valor negativo na Medição).</li>
       </ul>
       <p>Logo abaixo do diagrama, uma faixa de texto resume a condição atual em palavras — por exemplo, "Geração insuficiente: carga suprida pela usina e pela rede".</p>
 
@@ -446,33 +445,33 @@ function tick(){
     cargaFlowLabel.setAttribute('opacity', '0');
   } else if (pcc < 0) {
     medVal.textContent = '−' + absPcc + ' kW';
-    medVal.setAttribute('fill', '#1baf7a');
+    medVal.setAttribute('fill', '#e34948');
     banner.textContent = 'Excesso de geração: ' + absPcc + ' kW vão para a carga e para a rede';
-    banner.style.color = '#1baf7a';
-    rmLine.setAttribute('stroke', '#1baf7a');
+    banner.style.color = '#e34948';
+    rmLine.setAttribute('stroke', '#e34948');
     rmLine.setAttribute('x1','275'); rmLine.setAttribute('x2','150');
     rmLine.setAttribute('marker-end','url(#ah)');
     rmLabel.textContent = absPcc + ' kW exportados';
     medBranch.setAttribute('d', 'M460 128 L427 128');
-    medBranch.setAttribute('stroke', '#1baf7a');
+    medBranch.setAttribute('stroke', '#e34948');
     medBranch.setAttribute('marker-end','url(#ah)');
     trunkUpper.setAttribute('stroke', '#1baf7a');
     cargaFlowLabel.setAttribute('opacity', '0');
   } else {
     medVal.textContent = '+' + absPcc + ' kW';
-    medVal.setAttribute('fill', '#e34948');
+    medVal.setAttribute('fill', '#1baf7a');
     banner.textContent = 'Geração insuficiente: carga suprida pela usina (' + Math.round(geraAplicadaAtual) + ' kW) e pela rede (' + absPcc + ' kW)';
-    banner.style.color = '#e34948';
-    rmLine.setAttribute('stroke', '#e34948');
+    banner.style.color = '#1baf7a';
+    rmLine.setAttribute('stroke', '#1baf7a');
     rmLine.setAttribute('x1','150'); rmLine.setAttribute('x2','275');
     rmLine.setAttribute('marker-end','url(#ah)');
     rmLabel.textContent = absPcc + ' kW importados';
     medBranch.setAttribute('d', 'M427 128 L460 128');
-    medBranch.setAttribute('stroke', '#eda100');
+    medBranch.setAttribute('stroke', '#1baf7a');
     medBranch.setAttribute('marker-end','url(#ah)');
-    trunkUpper.setAttribute('stroke', '#eda100');
+    trunkUpper.setAttribute('stroke', '#1baf7a');
     cargaFlowLabel.setAttribute('opacity', '1');
-    cargaFlowLabel.setAttribute('fill', '#eda100');
+    cargaFlowLabel.setAttribute('fill', '#1baf7a');
     cargaFlowLabel.textContent = absPcc + ' kW da rede';
   }
 }
