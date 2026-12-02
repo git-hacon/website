@@ -191,12 +191,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="controls">
         <div class="control-row">
           <label for="carga">Carga (kW)</label>
-          <input type="range" id="carga" min="0" max="150" value="60" step="1">
+          <input type="range" id="carga" min="0" max="1000" value="60" step="1">
           <span id="carga-out">60 kW</span>
         </div>
         <div class="control-row">
           <label for="geracao">Geração disponível (kW)</label>
-          <input type="range" id="geracao" min="0" max="150" value="40" step="1">
+          <input type="range" id="geracao" min="0" max="1000" value="40" step="1">
           <span id="geracao-out">40 kW</span>
         </div>
         <div class="control-row">
@@ -220,7 +220,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <rect x="275" y="100" width="150" height="56" rx="8" fill="#0C120C" stroke="var(--linha)"/>
         <text x="350" y="120" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="var(--txt)" style="text-transform:none">Medição</text>
-        <text id="med-val" x="350" y="140" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="var(--txt)">-20 kW</text>
+        <text id="med-val" x="350" y="140" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="var(--txt)">+20 kW</text>
 
         <rect x="520" y="30" width="140" height="56" rx="8" fill="#0C120C" stroke="var(--linha)"/>
         <text x="590" y="50" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="var(--txt)" style="text-transform:none">Carga</text>
@@ -244,7 +244,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </g>
           <circle id="sun-core" r="9" fill="#f5c451"/>
         </g>
-        <text id="sun-pct" x="590" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="var(--txt-mut)" style="text-transform:none">27%</text>
+        <text id="sun-pct" x="590" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="var(--txt-mut)" style="text-transform:none">4%</text>
 
         <rect x="275" y="270" width="150" height="56" rx="8" fill="#0C120C" stroke="var(--linha)"/>
         <text x="350" y="289" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="500" fill="var(--txt)" style="text-transform:none">Controlador</text>
@@ -295,7 +295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul>
 
       <h3>2. Como ler o diagrama</h3>
-      <p>O diagrama mostra cinco pontos — <strong>Rede</strong>, <strong>Medição</strong>, <strong>Carga</strong>, <strong>Usina</strong> e <strong>PCC</strong> (o ponto de conexão) — e os valores dentro de cada quadro mudam junto com os controles.</p>
+      <p>O diagrama mostra cinco pontos — <strong>Rede</strong>, <strong>Medição</strong>, <strong>Carga</strong>, <strong>Usina</strong> e <strong>PCC</strong> (o ponto de conexão) — e os valores dentro de cada quadro mudam junto com os controles. Na medição, potência <strong>importada da rede é positiva (+)</strong> e potência <strong>exportada para a rede é negativa (−)</strong>.</p>
       <ul>
         <li><span class="cor-tag" style="background:#1baf7a"></span><strong>Verde</strong> — energia sendo gerada pela usina, seja abastecendo a carga ou saindo para a rede (exportação).</li>
         <li><span class="cor-tag" style="background:#eda100"></span><strong>Amarelo</strong> — energia vindo da rede para completar o que a usina não consegue suprir sozinha (importação).</li>
@@ -313,7 +313,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="exemplo">
         <b>Exportação limitada (como o caso real do Caso 2)</b>
-        <p style="margin:6px 0 0">Carga em 60, Geração em 200, LPI em 95. A geração aplicada trava em 155 kW (60 de carga + 95 de limite) — o PCC fica exatamente em +95 kW de exportação, mesmo a usina tendo 200 kW disponíveis. É esse mecanismo que permite exportar até um limite definido pela distribuidora, sem passar dele.</p>
+        <p style="margin:6px 0 0">Carga em 60, Geração em 200, LPI em 95. A geração aplicada trava em 155 kW (60 de carga + 95 de limite) — o PCC fica exatamente em −95 kW (exportação), mesmo a usina tendo 200 kW disponíveis. É esse mecanismo que permite exportar até um limite definido pela distribuidora, sem passar dele.</p>
       </div>
       <div class="exemplo">
         <b>Rede insuficiente</b>
@@ -341,7 +341,7 @@ const N = 150;
 let labels = Array.from({length:N}, (_,i)=>i);
 let cargaHist = Array(N).fill(60);
 let geraHist = Array(N).fill(40);
-let pccHist = Array(N).fill(-20);
+let pccHist = Array(N).fill(20);
 let setHist = Array(N).fill(0);
 
 let carga = 60, geracaoDisp = 40, setpoint = 0;
@@ -384,7 +384,7 @@ function updateSliderFill(input){
 function tick(){
   const geraAlvo = Math.min(geracaoDisp, carga + setpoint);
   geraAplicadaAtual += (geraAlvo - geraAplicadaAtual) * 0.06;
-  const pcc = geraAplicadaAtual - carga;
+  const pcc = carga - geraAplicadaAtual; // convenção: importação (+), exportação (−)
 
   cargaHist.shift(); cargaHist.push(carga);
   geraHist.shift(); geraHist.push(geraAplicadaAtual);
@@ -400,7 +400,7 @@ function tick(){
   document.getElementById('carga-val').textContent = carga + ' kW';
   document.getElementById('usina-val').textContent = Math.round(geraAplicadaAtual) + ' kW';
 
-  const intensidade = Math.max(0, Math.min(1, geraAplicadaAtual / 150));
+  const intensidade = Math.max(0, Math.min(1, geraAplicadaAtual / 1000));
   const sunCore = document.getElementById('sun-core');
   const sunGlow = document.getElementById('sun-glow');
   const sunRays = document.getElementById('sun-rays');
@@ -444,8 +444,8 @@ function tick(){
     medBranch.setAttribute('marker-end','url(#ah)');
     trunkUpper.setAttribute('stroke', '#1baf7a');
     cargaFlowLabel.setAttribute('opacity', '0');
-  } else if (pcc > 0) {
-    medVal.textContent = '+' + Math.round(pcc) + ' kW';
+  } else if (pcc < 0) {
+    medVal.textContent = '−' + absPcc + ' kW';
     medVal.setAttribute('fill', '#1baf7a');
     banner.textContent = 'Excesso de geração: ' + absPcc + ' kW vão para a carga e para a rede';
     banner.style.color = '#1baf7a';
@@ -459,7 +459,7 @@ function tick(){
     trunkUpper.setAttribute('stroke', '#1baf7a');
     cargaFlowLabel.setAttribute('opacity', '0');
   } else {
-    medVal.textContent = '' + Math.round(pcc) + ' kW';
+    medVal.textContent = '+' + absPcc + ' kW';
     medVal.setAttribute('fill', '#e34948');
     banner.textContent = 'Geração insuficiente: carga suprida pela usina (' + Math.round(geraAplicadaAtual) + ' kW) e pela rede (' + absPcc + ' kW)';
     banner.style.color = '#e34948';
