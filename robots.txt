@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hacon.tech/sitemap.xml
+Sitemap: https://hacon.tech/blog/sitemap_index.xml
