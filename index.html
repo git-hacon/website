@@ -103,6 +103,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     },
     {
       "@type": "Question",
+      "name": "O controlador resolve reprovação por inversão de fluxo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora." }
+    },
+    {
+      "@type": "Question",
       "name": "O controlador serve para autoprodução no Mercado Livre de Energia (ACL)?",
       "acceptedAnswer": { "@type": "Answer", "text": "Sim. Em arranjos de autoprodução (APE) instalados junto à carga no Ambiente de Contratação Livre, o controlador HACON mantém a operação sem injeção na rede, o que simplifica o enquadramento na CCEE e a relação com a distribuidora para consumidores livres do Grupo A." }
     }
@@ -266,7 +271,7 @@ section{padding:88px 0}
 .faq-q span{color:var(--verde);font-size:26px;transition:transform .2s;line-height:1}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 24px}
 .faq-a p{padding:0 0 20px;color:var(--txt-mut);font-family:'Segoe UI',sans-serif}
-.faq-item.open .faq-a{max-height:240px}
+.faq-item.open .faq-a{max-height:420px}
 .faq-item.open .faq-q span{transform:rotate(45deg)}
 
 /* especificação técnica */
@@ -412,13 +417,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sec-head">
       <span class="eyebrow">O Desafio</span>
       <h2>Rede saturada, homologação travada, projeto parado</h2>
-      <p>Da microgeração em baixa tensão à minigeração acima de 75 kW em média tensão, a concessionária exige comprovação de que não há injeção de energia. Sem o controle de exportação certo, o projeto não avança.</p>
+      <p>Da microgeração em baixa tensão à minigeração acima de 75 kW em média tensão, a concessionária exige comprovação de que não há injeção de energia. Quando o parecer de acesso aponta inversão de fluxo de potência, sem o controle de exportação certo o projeto não avança.</p>
     </div>
     <div class="pain-grid">
       <div class="pain">
         <div class="ic">🔌</div>
         <h3>Rede sem capacidade</h3>
-        <p>Regiões com alimentadores saturados onde a concessionária bloqueia novos projetos com injeção. A exportação zero é o caminho técnico para conectar mesmo assim.</p>
+        <p>Regiões com alimentadores saturados, onde a concessionária aponta inversão de fluxo e bloqueia novos projetos com injeção. A exportação zero (injeção zero, ou zero export) é o caminho técnico para conectar mesmo assim.</p>
       </div>
       <div class="pain">
         <div class="ic">📋</div>
@@ -636,6 +641,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="faq-item">
         <div class="faq-q">Ajuda na homologação junto à concessionária? <span>+</span></div>
         <div class="faq-a"><p>Sim. A comprovação de não injeção é o ponto central da homologação de projetos de exportação zero. O controlador garante esse controle e entrega a documentação técnica que reduz retrabalho na aprovação.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">O controlador resolve reprovação por inversão de fluxo? <span>+</span></div>
+        <div class="faq-a"><p>Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora.</p></div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Serve para autoprodução no Mercado Livre (ACL)? <span>+</span></div>
