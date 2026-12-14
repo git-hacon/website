@@ -104,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {
       "@type": "Question",
       "name": "O controlador resolve reprovação por inversão de fluxo?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de grid zero, injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora." }
     },
     {
       "@type": "Question",
@@ -262,6 +262,11 @@ section{padding:88px 0}
 .who li{padding:9px 0 9px 28px;position:relative;color:var(--txt-mut);font-family:'Segoe UI',sans-serif;border-bottom:1px solid var(--linha)}
 .who li:last-child{border-bottom:none}
 .who li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+
+/* marcas compatíveis */
+.brand-note{text-align:center;color:var(--txt-mut);font-family:'Segoe UI',sans-serif;font-size:15px;max-width:760px;margin:36px auto 0}
+.brand-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.brand-chip{border:1px solid var(--linha);background:var(--card);color:var(--txt-mut);font-size:13px;padding:8px 16px;border-radius:30px;font-family:'Segoe UI',sans-serif}
 
 /* faq */
 .faq-wrap{max-width:820px;margin:0 auto}
@@ -423,7 +428,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="pain">
         <div class="ic">🔌</div>
         <h3>Rede sem capacidade</h3>
-        <p>Regiões com alimentadores saturados, onde a concessionária aponta inversão de fluxo e bloqueia novos projetos com injeção. A exportação zero (injeção zero, ou zero export) é o caminho técnico para conectar mesmo assim.</p>
+        <p>Regiões com alimentadores saturados, onde a concessionária aponta inversão de fluxo e bloqueia novos projetos com injeção. A exportação zero (também chamada de grid zero, injeção zero ou zero export) é o caminho técnico para conectar mesmo assim.</p>
       </div>
       <div class="pain">
         <div class="ic">📋</div>
@@ -445,7 +450,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sec-head">
       <span class="eyebrow">O Controlador · PPC-GD</span>
       <h2>Controle de exportação inteligente, em tempo real</h2>
-      <p>O controlador PPC-GD (SCRPI da HACON) mede o fluxo de energia no ponto de conexão com a rede e ajusta a geração dos inversores instantaneamente, garantindo que nada seja injetado na rede da concessionária — sem desperdiçar autoconsumo. Ele é um Power Plant Controller para geração distribuída: o SCRPI é o subconjunto de exportação zero dentro dessa arquitetura de controle de usina.</p>
+      <p>O controlador PPC-GD (SCRPI da HACON) mede o fluxo de energia no ponto de conexão com a rede e ajusta a geração dos inversores instantaneamente, garantindo que nada seja injetado na rede da concessionária — sem desperdiçar autoconsumo. É o que o mercado também chama de controlador grid zero. Ele é um Power Plant Controller para geração distribuída: o SCRPI é o subconjunto de exportação zero dentro dessa arquitetura de controle de usina.</p>
     </div>
     <div class="feat-grid">
       <div class="feat"><div class="num">01</div><div><h3>Mede o fluxo real</h3><p>Monitora consumo e geração no ponto de conexão com a rede e identifica o sentido do fluxo de energia a cada instante.</p></div></div>
@@ -512,6 +517,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li>Integração com sistema SCADA</li>
         </ul>
       </div>
+    </div>
+    <p class="brand-note">Opera via Modbus RTU sobre RS485 com inversores que exponham os registradores de controle necessários, incluindo marcas amplamente usadas no Brasil:</p>
+    <div class="brand-row">
+      <span class="brand-chip">Sungrow</span>
+      <span class="brand-chip">GoodWe</span>
+      <span class="brand-chip">Solis</span>
+      <span class="brand-chip">WEG</span>
+      <span class="brand-chip">Growatt</span>
+      <span class="brand-chip">Huawei</span>
+      <span class="brand-chip">SolarEdge</span>
+      <span class="brand-chip">Deye</span>
+      <span class="brand-chip">Outras marcas com suporte Modbus RTU</span>
     </div>
   </div>
 </section>
@@ -644,7 +661,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="faq-item">
         <div class="faq-q">O controlador resolve reprovação por inversão de fluxo? <span>+</span></div>
-        <div class="faq-a"><p>Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora.</p></div>
+        <div class="faq-a"><p>Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de grid zero, injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora.</p></div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Serve para autoprodução no Mercado Livre (ACL)? <span>+</span></div>
