@@ -57,6 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     { "@type": "Question", "name": "Funciona em baixa e média tensão?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A mesma arquitetura opera em baixa tensão, com leitura via TCs no ponto de conexão, e em média tensão, com medição via TPs e TCs na cabine de medição — nenhuma das duas é subordinada à outra." } },
     { "@type": "Question", "name": "O Controlador Grid Zero é compatível com Sungrow, GoodWe, Solis, WEG, Growatt e Huawei?", "acceptedAnswer": { "@type": "Answer", "text": "O controlador é independente de marca e opera via protocolo Modbus RTU sobre RS485, compatível com inversores de diferentes fabricantes que exponham os registradores de controle necessários, incluindo marcas amplamente utilizadas no mercado brasileiro como Sungrow, GoodWe, Solis, WEG, Growatt e Huawei." } },
     { "@type": "Question", "name": "Quantos inversores um único Controlador Grid Zero gerencia?", "acceptedAnswer": { "@type": "Answer", "text": "Até 30 inversores em um único sistema, mesmo que sejam de marcas e modelos diferentes na mesma usina." } },
+    { "@type": "Question", "name": "O controlador resolve reprovação por inversão de fluxo?", "acceptedAnswer": { "@type": "Answer", "text": "Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora." } },
     { "@type": "Question", "name": "O Controlador Grid Zero ajuda na homologação junto à concessionária?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A comprovação técnica de não injeção é o ponto central da homologação de projetos de exportação zero, e o controlador fornece essa comprovação de forma contínua e registrada, seguindo a norma técnica de cada distribuidora." } }
   ]
 }
@@ -205,7 +206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>O que é o Controlador Grid Zero da HACON?</h2>
     </div>
     <div class="definition-block">
-      <p>O Controlador Grid Zero da HACON é o <strong>PPC-GD</strong> (Power Plant Controller para Geração Distribuída), com o subsistema <strong>SCRPI</strong> responsável pelo controle de exportação zero. Ele monitora continuamente a potência medida no ponto de conexão da usina com a rede da concessionária e envia comandos individuais aos inversores para impedir ou limitar a exportação de energia excedente, mantendo o autoconsumo no máximo possível.</p>
+      <p>O Controlador Grid Zero da HACON é o <strong>PPC-GD</strong> (Power Plant Controller para Geração Distribuída), com o subsistema <strong>SCRPI</strong> responsável pelo controle de exportação zero — também chamada de injeção zero ou zero export. Ele monitora continuamente a potência medida no ponto de conexão da usina com a rede da concessionária e envia comandos individuais aos inversores para impedir ou limitar a exportação de energia excedente, mantendo o autoconsumo no máximo possível.</p>
     </div>
     <div class="qa-grid">
       <div class="qa">
@@ -218,7 +219,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="qa">
         <h3>Por que utilizar um Controlador Grid Zero?</h3>
-        <p>Para viabilizar a conexão de usinas em redes com restrição de injeção, alimentadores saturados ou pareceres de acesso negativos — sem depender de reforço de rede pela concessionária, e sem substituir os inversores existentes.</p>
+        <p>Para viabilizar a conexão de usinas em redes com restrição de injeção, alimentadores saturados, apontamento de inversão de fluxo ou pareceres de acesso negativos — sem depender de reforço de rede pela concessionária, e sem substituir os inversores existentes.</p>
       </div>
       <div class="qa">
         <h3>Em quais usinas ele pode ser usado?</h3>
@@ -303,6 +304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="faq-item"><div class="faq-q">Funciona em baixa e média tensão? <span>+</span></div><div class="faq-a"><p>Sim. A mesma arquitetura opera em baixa tensão, com leitura via TCs no ponto de conexão, e em média tensão, com medição via TPs e TCs na cabine de medição — nenhuma das duas é subordinada à outra.</p></div></div>
       <div class="faq-item"><div class="faq-q">Compatível com Sungrow, GoodWe, Solis, WEG, Growatt e Huawei? <span>+</span></div><div class="faq-a"><p>Sim, via Modbus RTU sobre RS485, desde que o inversor exponha os registradores de controle necessários — inclui essas e outras marcas amplamente usadas no Brasil.</p></div></div>
       <div class="faq-item"><div class="faq-q">Quantos inversores ele gerencia? <span>+</span></div><div class="faq-a"><p>Até 30 inversores em um único sistema, mesmo que sejam de marcas e modelos distintos.</p></div></div>
+      <div class="faq-item"><div class="faq-q">O controlador resolve reprovação por inversão de fluxo? <span>+</span></div><div class="faq-a"><p>Pode resolver. Quando a distribuidora aponta inversão de fluxo de potência no parecer de acesso, a operação em exportação zero (também chamada de injeção zero ou zero export) elimina a injeção que causa a inversão. O controlador mantém o fluxo no ponto de conexão no sentido da rede para a carga e registra a comprovação de não injeção. A aceitação depende da norma técnica de cada distribuidora.</p></div></div>
       <div class="faq-item"><div class="faq-q">Ajuda na homologação junto à concessionária? <span>+</span></div><div class="faq-a"><p>Sim. A comprovação técnica de não injeção é o ponto central da homologação de projetos de exportação zero, e o controlador fornece essa comprovação seguindo a norma técnica de cada distribuidora. Veja a <a href="https://hacon.tech/blog/grid-zero-guia-completo-sobre-controle-de-exportacao-de-energia-solar-parte-3/" class="verde" style="font-weight:700">parte 3 do guia completo</a> e o artigo sobre <a href="https://hacon.tech/blog/exportacao-zero-no-mercado-livre-por-que-virou-peca-chave-depois-da-lei-15-269-2025/" class="verde" style="font-weight:700">exportação zero no Mercado Livre após a Lei 15.269/2025</a>.</p></div></div>
     </div>
     <p class="spec-note" style="margin-top:22px"><a href="https://hacon.tech/faq.html" class="verde" style="font-weight:700">Ver todas as perguntas frequentes →</a></p>
