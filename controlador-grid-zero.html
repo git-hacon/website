@@ -107,9 +107,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,10,
 .hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.02;margin-bottom:20px;max-width:900px}
 .hero p.lead{font-size:18px;color:var(--txt-mut);max-width:720px;font-family:'Segoe UI',sans-serif;text-transform:none;margin-bottom:30px}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
-.hero-difs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:0 0 30px;padding:0;list-style:none}
+.hero-difs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 30px;padding:0;list-style:none}
 .hero-difs li{background:var(--card);border:1px solid var(--linha);border-left:3px solid var(--verde);border-radius:10px;padding:14px 16px;color:var(--txt);font-size:14px;font-weight:600;line-height:1.35;font-family:'Segoe UI',sans-serif}
-@media (max-width:700px){.hero-difs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.hero-difs{grid-template-columns:repeat(2,1fr)}.hero-difs li:last-child{grid-column:1/-1}}
 
 section{padding:70px 0}
 .sec-head{max-width:820px;margin:0 0 40px}
@@ -157,7 +157,7 @@ section{padding:70px 0}
 .cta-final h2{font-size:clamp(28px,4vw,44px);margin-bottom:16px}
 .cta-final p{color:var(--txt-mut);font-size:18px;max-width:600px;margin:0 auto 30px;font-family:'Segoe UI',sans-serif;text-transform:none}
 
-footer{background:#070b07;border-top:1px solid var(--linha);padding:36px 0}
+footer{background:#070b07;border-top:1px solid var(--linha);padding:36px 0 116px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
 footer a{color:var(--txt-mut);font-size:13px;font-family:'Segoe UI',sans-serif}
 footer a:hover{color:var(--verde)}
@@ -207,6 +207,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li>Até 30 inversores, de marcas diferentes</li>
       <li>Proteção direcional ANSI 32 e fail-safe</li>
       <li>Em operação em usina de 550 kW com 20 inversores</li>
+      <li>Limite de exportação por horário e por dia</li>
     </ul>
     <div class="hero-cta">
       <a href="https://forms.gle/yEEzfrVGqgzBQJaM7" target="_blank" rel="noopener" class="btn" onclick="dataLayer.push({'event':'gerar_lead',event_category:'conversao',event_label:'form_proposta_ppcgd'})">Solicitar Proposta</a>
