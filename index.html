@@ -149,13 +149,13 @@ header{
   border-bottom:1px solid var(--linha);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{display:flex;align-items:center;margin-right:48px}
+.logo{display:flex;align-items:center;margin-right:20px}
 .logo{flex-shrink:0}.logo img{height:34px;width:auto;flex-shrink:0;display:block;object-fit:contain}
 
-.nav-links{display:flex;gap:26px;align-items:center;flex-wrap:nowrap}
-.nav-links a{font-size:14px;font-weight:600;color:var(--txt-mut);transition:color .2s;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.nav-links{display:flex;gap:12px;align-items:center;flex-wrap:nowrap}
+.nav-links a{font-size:12px;font-weight:600;color:var(--txt-mut);transition:color .2s;text-transform:uppercase;letter-spacing:.2px;white-space:nowrap}
 .nav-links a:hover{color:var(--verde)}
-.nav-links a.btn{color:#000;font-weight:700}
+.nav-links a.btn{color:#000;font-weight:700;padding:10px 14px}
 .nav-links a.btn:hover{color:#000}
 .btn{
   display:inline-block;background:var(--verde);color:#06210a;
@@ -348,14 +348,20 @@ footer{background:#070b07;border-top:1px solid var(--linha);padding:56px 0 108px
   .photo-row .ph img{max-height:400px}
   .media-band img{min-height:240px;max-height:320px}
   .spec-row{grid-template-columns:repeat(2,1fr);gap:32px 20px}
+  section{padding:64px 0}
+}
+
+/* menu de celular abaixo de 1280 px */
+@media (max-width:1279px){
   .nav-links{
     position:fixed;top:66px;left:0;right:0;flex-direction:column;
     background:var(--bg-2);padding:24px;gap:18px;border-bottom:1px solid var(--linha);
     transform:translateY(-140%);transition:transform .3s;
   }
+  .nav-links a{font-size:14px;letter-spacing:.5px}
+  .nav-links a.btn{padding:12px 24px}
   .nav-links.on{transform:translateY(0)}
   .menu-tog{display:block}
-  section{padding:64px 0}
 }
 </style>
 </head>
