@@ -107,6 +107,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,10,
 .hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.02;margin-bottom:20px;max-width:900px}
 .hero p.lead{font-size:18px;color:var(--txt-mut);max-width:720px;font-family:'Segoe UI',sans-serif;text-transform:none;margin-bottom:30px}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-difs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:0 0 30px;padding:0;list-style:none}
+.hero-difs li{background:var(--card);border:1px solid var(--linha);border-left:3px solid var(--verde);border-radius:10px;padding:14px 16px;color:var(--txt);font-size:14px;font-weight:600;line-height:1.35;font-family:'Segoe UI',sans-serif}
+@media (max-width:700px){.hero-difs{grid-template-columns:repeat(2,1fr)}}
 
 section{padding:70px 0}
 .sec-head{max-width:820px;margin:0 0 40px}
@@ -199,6 +202,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="eyebrow">Controlador Grid Zero · PPC-GD / SCRPI</span>
     <h1>O controlador que mantém <span class="verde">qualquer usina</span> em exportação zero.</h1>
     <p class="lead">Guia técnico completo do Controlador Grid Zero da HACON: o que é, como funciona, especificação, compatibilidade com inversores e respostas às perguntas mais comuns de integradores e engenheiros de geração distribuída.</p>
+    <ul class="hero-difs">
+      <li>Baixa e média tensão</li>
+      <li>Até 30 inversores, de marcas diferentes</li>
+      <li>Proteção direcional ANSI 32 e fail-safe</li>
+      <li>Em operação em usina de 550 kW com 20 inversores</li>
+    </ul>
     <div class="hero-cta">
       <a href="https://forms.gle/yEEzfrVGqgzBQJaM7" target="_blank" rel="noopener" class="btn" onclick="dataLayer.push({'event':'gerar_lead',event_category:'conversao',event_label:'form_proposta_ppcgd'})">Solicitar Proposta</a>
       <a href="https://wa.me/5548988284491?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20controlador%20de%20exporta%C3%A7%C3%A3o%20zero%20da%20HACON." target="_blank" rel="noopener" class="btn" style="background:#25d366" onclick="dataLayer.push({'event':'clique_whatsapp',event_category:'conversao',event_label:'hero_controlador'})">Falar no WhatsApp</a>
