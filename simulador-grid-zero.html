@@ -145,7 +145,7 @@ svg { display: block; margin-bottom: 20px; }
 .explicacao .exemplo b{color:var(--verde);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.4px}
 .cor-tag{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 
-footer{background:#070b07;border-top:1px solid var(--linha);padding:36px 0}
+footer{background:#070b07;border-top:1px solid var(--linha);padding:36px 0 116px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
 footer a{color:var(--txt-mut);font-size:13px;font-family:'Segoe UI',sans-serif}
 footer a:hover{color:var(--verde)}
@@ -154,6 +154,13 @@ footer a:hover{color:var(--verde)}
   .nav-links{display:none}
   .stats{grid-template-columns:1fr}
   .control-row label{width:130px}
+}
+@media (max-width:600px){
+  .sim-card{padding:22px 16px}
+  .control-row{flex-wrap:wrap;gap:6px 12px}
+  .control-row label{width:100%}
+  .control-row input[type="range"]{min-width:0}
+  .control-row span{min-width:64px;text-align:right;white-space:nowrap}
 }
 
 /* botao flutuante whatsapp */
