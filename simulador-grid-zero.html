@@ -595,7 +595,7 @@ document.querySelectorAll('.video-yt').forEach(function(el){
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();
     var f=document.createElement('iframe'),d=document.createElement('div');
-    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0';
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0&cc_load_policy=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
     f.title=el.dataset.titulo;
     f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     f.referrerPolicy='strict-origin-when-cross-origin';
@@ -603,8 +603,25 @@ document.querySelectorAll('.video-yt').forEach(function(el){
     d.className='video-yt';
     d.appendChild(f);
     el.replaceWith(d);
+    semLegenda(f);
   });
 });
+/* Desliga a legenda automática uma única vez, no início; o botão CC continua valendo para quem quiser */
+function semLegenda(f){
+  function liga(){
+    var feito=false;
+    new YT.Player(f,{events:{onApiChange:function(e){
+      if(feito)return;
+      feito=true;
+      try{e.target.unloadModule('captions');}catch(x){}
+    }}});
+  }
+  if(window.YT&&YT.Player){liga();return;}
+  window.onYouTubeIframeAPIReady=liga;
+  var s=document.createElement('script');
+  s.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+}
 </script>
 </body>
 </html>
