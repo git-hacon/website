@@ -366,7 +366,32 @@ footer{background:#070b07;border-top:1px solid var(--linha);padding:56px 0 108px
   .nav-links.on{transform:translateY(0)}
   .menu-tog{display:block}
 }
+
+/* ===== VÍDEO (YouTube: só a capa carrega; o player entra no clique) ===== */
+.video-yt{display:block;position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--linha);background:#000;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.video-yt img,.video-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.video-yt .play{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .15s}
+.video-yt:hover .play,.video-yt:focus-visible .play{transform:scale(1.08)}
+.video-yt:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
+.video-yt .play svg{display:block;width:34px;height:34px;fill:#06210a;margin:0 0 0 5px}
+.video-cta{text-align:center;margin-top:32px}
+@media (max-width:600px){.video-yt .play{width:64px;height:64px;margin:-32px 0 0 -32px}.video-yt .play svg{width:26px;height:26px}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Zero Grid (Grid Zero): o que é e como funciona em 2 minutos",
+  "description": "Entenda como o controle de exportação mede o consumo, compara com a geração e ajusta a usina solar para não enviar sobra à rede.",
+  "thumbnailUrl": [
+    "https://i.ytimg.com/vi/ZTg1KYGj2O0/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-12-27",
+  "duration": "PT1M53S",
+  "embedUrl": "https://www.youtube.com/embed/ZTg1KYGj2O0",
+  "inLanguage": "pt-BR"
+}
+</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -448,6 +473,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Inversores de marcas diferentes</h3>
         <p>Usinas reais misturam fabricantes. A maioria das soluções não conversa com todos ao mesmo tempo — a da HACON, sim.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VÍDEO ===== -->
+<section id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Veja como funciona</span>
+      <h2>Entenda o Zero Grid em 2 minutos</h2>
+      <p>O controlador mede o consumo, compara com a geração e ajusta a usina para a sobra não ir para a rede.</p>
+    </div>
+    <a class="video-yt" href="https://www.youtube.com/watch?v=ZTg1KYGj2O0" target="_blank" rel="noopener" data-yt="ZTg1KYGj2O0" data-titulo="Entenda o Zero Grid em 2 minutos" aria-label="Assistir ao vídeo: Entenda o Zero Grid em 2 minutos">
+      <img src="https://i.ytimg.com/vi/ZTg1KYGj2O0/maxresdefault.jpg" alt="Animação de um mercado com painéis solares: consumo de 48 kW, geração de 60 kW e a sobra em destaque" width="1280" height="720" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+    </a>
+    <div class="video-cta">
+      <a href="https://wa.me/5548988284491?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20controlador%20de%20exporta%C3%A7%C3%A3o%20zero%20da%20HACON." target="_blank" rel="noopener" class="btn" onclick="dataLayer.push({'event':'clique_whatsapp',event_category:'conversao',event_label:'video_home'})">Falar no WhatsApp</a>
     </div>
   </div>
 </section>
@@ -796,6 +839,8 @@ onclick="dataLayer.push({'event':'gerar_lead',event_category:'conversao',event_l
         <h4>Contato</h4>
         <a href="https://wa.me/5548988284491?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20controlador%20de%20exporta%C3%A7%C3%A3o%20zero%20da%20HACON." target="_blank" rel="noopener" onclick="dataLayer.push({'event':'clique_whatsapp',event_category:'conversao',event_label:'rodape_home'})">WhatsApp: +55 48 98828-4491</a>
         <a href="https://instagram.com/haconzerogrid" target="_blank" rel="noopener">Instagram: @haconzerogrid</a>
+        <a href="https://www.youtube.com/@hacon-tech" target="_blank" rel="noopener">YouTube: @hacon-tech</a>
+        <a href="https://www.linkedin.com/company/hacontech" target="_blank" rel="noopener">LinkedIn: hacontech</a>
         <a href="mailto:contato@hacon.tech">contato@hacon.tech</a>
         <a href="https://hacon.tech">hacon.tech</a>
         <p>Energia &amp; Automação · Brasil</p>
@@ -817,6 +862,25 @@ document.querySelectorAll('.faq-q').forEach(q=>{
 // header opacidade no scroll
 addEventListener('scroll',()=>{
   document.querySelector('header').style.background = scrollY>40?'rgba(10,15,10,.95)':'rgba(10,15,10,.82)';
+});
+</script>
+
+<!-- ===== VÍDEO: troca a capa pelo player no clique ===== -->
+<script>
+document.querySelectorAll('.video-yt').forEach(function(el){
+  el.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    var f=document.createElement('iframe'),d=document.createElement('div');
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0';
+    f.title=el.dataset.titulo;
+    f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.allowFullscreen=true;
+    d.className='video-yt';
+    d.appendChild(f);
+    el.replaceWith(d);
+  });
 });
 </script>
 </body>
