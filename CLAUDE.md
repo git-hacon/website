@@ -79,7 +79,7 @@ CSS embutido em cada HTML (sem framework). Tokens principais (`:root` do `index.
 
 ## Contatos e CTAs oficiais
 
-- WhatsApp: `+5548988284491` (link `wa.me`, evento `clique_whatsapp`)
+- WhatsApp: `+5548999606436` (link `wa.me`, evento `clique_whatsapp`)
 - Formulário de proposta: `https://forms.gle/yEEzfrVGqgzBQJaM7` (evento `gerar_lead`)
 - E-mail: contato@hacon.tech
 
