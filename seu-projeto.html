@@ -127,7 +127,8 @@ footer a{color:var(--verde)}
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
   var v=function(n){return e.target.elements[n].value.trim()};
-  var m=['Olá! Vim pelo anúncio do controlador zero grid e tenho um projeto para conversar.'];
+  var doSite=/^https:\/\/(www\.)?hacon\.tech\//.test(document.referrer);
+  var m=['Olá! Vim pelo '+(doSite?'site da HACON':'anúncio do controlador zero grid')+' e tenho um projeto para conversar.'];
   if(v('nome'))m.push('Nome: '+v('nome'));
   if(v('local'))m.push('Cidade e distribuidora: '+v('local'));
   if(v('pot'))m.push('Potência da usina: '+v('pot'));
@@ -135,6 +136,10 @@ document.getElementById('f').addEventListener('submit',function(e){
   var u='https://wa.me/5548999606436?text='+encodeURIComponent(m.join('\n'));
   var w=window.open(u,'_blank'); if(w){w.opener=null}else{location.href=u}
 });
+// quem vem de outra página do site não veio de anúncio: ajusta a mensagem do botão do topo
+if(/^https:\/\/(www\.)?hacon\.tech\//.test(document.referrer)){
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href=a.href.replace('pelo%20an%C3%BAncio%20do%20controlador%20zero%20grid','pelo%20site')});
+}
 </script>
 </body>
 </html>

@@ -71,7 +71,7 @@ CSS embutido em cada HTML (sem framework). Tokens principais (`:root` do `index.
 ## SEO / dados estruturados
 
 - Cada página relevante tem JSON-LD: `Organization`, `WebSite`, `Service` (nunca `Product` — exigiria `offers`/`review`/`aggregateRating`), `FAQPage` quando aplicável.
-- GA4: `G-QW3BS75EMP`. Eventos customizados: `gerar_lead` (CTA de proposta) e `clique_whatsapp`.
+- GA4: `G-QW3BS75EMP`. Eventos customizados: `gerar_lead` (envio do formulário de `seu-projeto.html` e `projeto-travado.html`) e `clique_whatsapp`.
 - Google Ads conversion: `AW-947119538/MkDzCITO2W0QssvPwwM`.
 - Canonical, OG tags e Twitter Card presentes no `<head>` de cada página — manter padrão ao criar/editar páginas.
 - Robots.txt (fora deste repo, mas relevante) permite GPTBot, ClaudeBot, Google-Extended.
@@ -80,7 +80,7 @@ CSS embutido em cada HTML (sem framework). Tokens principais (`:root` do `index.
 ## Contatos e CTAs oficiais
 
 - WhatsApp: `+5548999606436` (link `wa.me`, evento `clique_whatsapp`)
-- Formulário de proposta: `https://forms.gle/yEEzfrVGqgzBQJaM7` (evento `gerar_lead`)
+- Pedido de proposta: `https://hacon.tech/seu-projeto.html` (evento `gerar_lead` só no envio do formulário dessa página, nunca no clique do botão que leva até ela)
 - E-mail: contato@hacon.tech
 
 ## Regras de edição
